@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vuorovahti – siivousvuorojen hallinta</title>
+<style>
+:root{--ink:#172b3a;--muted:#6b7c88;--line:#e4ebee;--bg:#f4f7f8;--white:#fff;--teal:#087f78;--teal2:#e3f4f1;--amber:#a76513;--amberbg:#fff3df;--red:#b64343;--redbg:#fff0ef;--nav:#102d3a;--shadow:0 8px 26px #1735440c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:230px;background:var(--nav);color:#d8e6e9;padding:26px 18px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;color:white;font-size:18px;font-weight:750;letter-spacing:-.4px;margin:2px 8px 42px}.brandmark{width:32px;height:32px;border-radius:10px;background:#1a9b91;display:grid;place-items:center;color:white;font-size:18px}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#7f9aa4;margin:0 10px 12px}.navitem{padding:11px 12px;border-radius:9px;color:#c0d0d5;margin:2px 0;display:flex;align-items:center;gap:12px}.navitem.active{background:#1d4652;color:#fff}.navitem span:first-child{width:18px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border-top:1px solid #2c4a55;padding:18px 8px 0;color:#9eb2b9;font-size:12px}.main{margin-left:230px;padding:30px 38px 50px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.eyebrow{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.1px;font-weight:700}.topbar h1{font-size:27px;letter-spacing:-.8px;margin:5px 0 0}.datepill{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:#425663;font-weight:600}.datepill small{color:var(--muted);font-weight:500;margin-right:8px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:17px 18px;box-shadow:var(--shadow)}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:600}.staticon{width:29px;height:29px;border-radius:9px;background:#eff5f5;display:grid;place-items:center}.statnum{font-size:27px;font-weight:750;letter-spacing:-1px;margin-top:8px}.statsub{font-size:11px;color:var(--muted);margin-top:2px}.stat.alert .staticon{background:var(--amberbg)}.stat.alert .statnum{color:var(--amber)}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,.85fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panelhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panelhead h2{font-size:15px;margin:0;letter-spacing:-.2px}.sub{color:var(--muted);font-size:11px;margin-top:3px}.date-tag{font-size:11px;background:#f1f5f6;color:#536671;border-radius:6px;padding:5px 8px;font-weight:650}.shiftlist{padding:0 18px}.shift{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:13px;padding:17px 2px;border-bottom:1px solid #edf1f2;align-items:center}.shift:last-child{border:0}.time{font-size:13px;font-weight:750;color:#354b58}.time small{display:block;color:#91a0a8;font-size:10px;font-weight:500;margin-top:3px}.jobtitle{font-weight:700;font-size:13px}.jobmeta{color:var(--muted);font-size:11px;margin-top:4px}.person{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:11px;color:#526671}.avatar{width:23px;height:23px;border-radius:50%;background:#dcefeb;color:#176e67;display:grid;place-items:center;font-size:9px;font-weight:800}.avatar.alt{background:#e8e8f7;color:#565c99}.avatar.orange{background:#fff0df;color:#a76513}.avatar.grey{background:#edf0f1;color:#6b7c88}.status{font-size:10px;font-weight:700;border-radius:20px;padding:5px 8px;white-space:nowrap}.status.ok{background:var(--teal2);color:var(--teal)}.status.open{background:var(--amberbg);color:var(--amber)}.status.off{background:var(--redbg);color:var(--red)}.shiftactions{display:flex;align-items:center;gap:8px;margin-top:8px}.linkbtn{border:0;background:none;color:var(--teal);font-size:11px;font-weight:700;padding:0}.empty{color:var(--amber);font-size:11px;font-weight:650}.rightcol{display:grid;gap:18px}.incident{padding:17px 18px}.incidentbox{border:1px solid #f1dfbf;background:#fffbf4;border-radius:10px;padding:13px}.incidenttop{display:flex;justify-content:space-between;align-items:center}.incidenttop strong{font-size:12px}.incidentbox p{font-size:11px;color:#786344;margin:8px 0 12px}.primary{border:0;background:var(--teal);color:white;border-radius:8px;padding:9px 13px;font-weight:700;font-size:11px}.primary:hover{background:#066d67}.secondary{border:1px solid var(--line);background:white;color:#405561;border-radius:8px;padding:8px 12px;font-weight:650;font-size:11px}.smallmuted{color:var(--muted);font-size:11px}.people{padding:7px 18px 12px}.personrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f2}.personrow:last-child{border:0}.personinfo{flex:1}.personname{font-size:12px;font-weight:700}.personrole{font-size:10px;color:var(--muted);margin-top:2px}.availability{font-size:10px;font-weight:700}.available{color:var(--teal)}.busy{color:#87949b}.legend{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:16px;color:var(--muted);font-size:10px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}.dot.green{background:#15978d}.dot.yellow{background:#dfa03d}.dot.red{background:#ce6660}.toast{position:fixed;bottom:22px;right:24px;background:#173c46;color:white;padding:12px 16px;border-radius:10px;box-shadow:0 10px 30px #102d3a30;font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.modalback{position:fixed;inset:0;background:#102d3a66;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modalback.show{display:flex}.modal{width:min(440px,100%);background:white;border-radius:15px;box-shadow:0 20px 70px #102d3a44;padding:22px}.modal h3{margin:0;font-size:17px}.modal p{font-size:12px;color:var(--muted);margin:7px 0 17px}.candidate{border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0;display:flex;align-items:center;gap:10px;cursor:pointer}.candidate.selected{border-color:var(--teal);background:#f1faf8}.candidate.disabled{opacity:.42;cursor:not-allowed;background:#f7f8f8}.candidateinfo{flex:1}.candidate strong{font-size:12px}.candidate small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.candidate em{font-size:10px;color:var(--teal);font-style:normal;font-weight:700}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{font-size:10px;color:var(--muted);margin-top:10px}.reset{margin-top:10px;background:none;border:0;color:#8da0a8;text-decoration:underline;font-size:10px;padding:0}
+@media(max-width:1000px){.sidebar{width:190px}.main{margin-left:190px;padding:25px 22px}.layout{grid-template-columns:1fr}.rightcol{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.sidebar{position:static;width:auto;height:auto;padding:12px 15px;flex-direction:row;align-items:center}.brand{margin:0;font-size:16px}.brandmark{width:29px;height:29px}.sidebar nav,.navlabel,.sidebottom{display:none}.main{margin:0;padding:22px 14px}.topbar{align-items:flex-start;gap:10px}.topbar h1{font-size:22px}.datepill{font-size:10px;padding:8px}.stats{gap:9px}.stat{padding:13px}.statnum{font-size:23px}.layout{display:block}.rightcol{grid-template-columns:1fr;margin-top:15px}.shift{grid-template-columns:60px minmax(0,1fr);gap:9px}.shift>.status{grid-column:2;justify-self:start}.legend{flex-wrap:wrap}.panelhead{padding:15px}.shiftlist{padding:0 13px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar"><div class="brand"><div class="brandmark">✳</div> vuorovahti</div><nav><div class="navlabel">Työnjohto</div><div class="navitem active"><span>▦</span> Päivän vuorot</div><div class="navitem"><span>♙</span> Työntekijät</div><div class="navitem"><span>⌖</span> Siivouskohteet</div><div class="navitem"><span>▤</span> Raportit</div></nav><div class="sidebottom">DEMOVERSIO · 2026<br>Kaikki tiedot ovat kuvitteellisia.</div></aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">Kotisiivouksen työnjohdon työpöytä</div><h1>Päivän vuorot</h1></div><div class="datepill"><small>MAANANTAI</small> 30.11.2026</div></header>
+<section class="stats"><div class="stat"><div class="stathead">Päivän vuorot <span class="staticon">▦</span></div><div class="statnum" id="total">6</div><div class="statsub">Suunniteltua siivousvuoroa</div></div><div class="stat"><div class="stathead">Miehitetty <span class="staticon">✓</span></div><div class="statnum" id="staffed">6</div><div class="statsub" id="staffedsub">Kaikilla vuoroilla tekijä</div></div><div class="stat alert"><div class="stathead">Avoimet vuorot <span class="staticon">!</span></div><div class="statnum" id="open">0</div><div class="statsub">Odottaa korvaavaa työntekijää</div></div><div class="stat"><div class="stathead">Työntekijöitä <span class="staticon">♙</span></div><div class="statnum">8</div><div class="statsub">5 tänään työvuorossa</div></div></section>
+<div class="layout"><section class="panel"><div class="panelhead"><div><h2>Siivousvuorot</h2><div class="sub">Kotitalouksien asiakaskäynnit, aikataulut ja vastuuhenkilöt</div></div><span class="date-tag">TÄNÄÄN</span></div><div class="shiftlist" id="shifts"></div><div class="legend"><span><i class="dot green"></i>Vahvistettu</span><span><i class="dot yellow"></i>Avoin vuoro</span><span><i class="dot red"></i>Poissaolo</span></div></section>
+<aside class="rightcol"><section class="panel"><div class="panelhead"><div><h2>Poikkeamat</h2><div class="sub">Vaatii työnjohdon huomiota</div></div><span class="status off" id="incidentcount">1 ilmoitus</span></div><div class="incident" id="incident"></div></section><section class="panel"><div class="panelhead"><div><h2>Työntekijät</h2><div class="sub">Päivän saatavuus ja toiminta-alueet</div></div></div><div class="people" id="people"></div></section></aside></div>
+<p class="smallmuted" style="margin:17px 2px 0">Demodata · Muutokset säilyvät sivun aukiolon ajan. Voit palauttaa alkutilanteen alareunan painikkeesta.</p><button class="reset" id="reset">Palauta demon alkutilanne</button>
+</main></div><div class="toast" id="toast"></div>
+<div class="modalback" id="modalback"><div class="modal"><h3>Valitse korvaava työntekijä</h3><p id="modaldesc">Valitse työntekijä avoimeen siivousvuoroon.</p><div id="candidates"></div><div class="notice" id="candidateNotice">Sovellus tarkistaa työntekijöiden saatavuuden ja aiemmat käynnit samassa kotitaloudessa.</div><button class="secondary" id="fallbackDemo" style="margin-top:12px">Testaa tilanne: ei vapaita työntekijöitä</button><div class="modalactions"><button class="secondary" id="cancel">Peruuta</button><button class="primary" id="confirm" disabled>Vahvista valinta</button></div></div></div>
+<script>
+// Kaikki henkilöt, asiakkaat ja osoitteet ovat kuvitteellisia.
+const initialEmployees=[
+{id:'anna',name:'Anna Laine',role:'Siivooja',initials:'AL',tone:'',postcode:'01200',homeArea:'Vantaa / Itä',knownHomes:[]},
+{id:'mikko',name:'Mikko Salmi',role:'Siivooja',initials:'MS',tone:'alt',postcode:'01300',homeArea:'Vantaa / Koillis',knownHomes:[]},
+{id:'sara',name:'Sara Niemi',role:'Tiiminvetäjä',initials:'SN',tone:'orange',postcode:'01600',homeArea:'Vantaa / Länsi',knownHomes:[]},
+{id:'leevi',name:'Leevi Koski',role:'Siivooja',initials:'LK',tone:'alt',postcode:'01400',homeArea:'Vantaa / Pohjoinen',knownHomes:[]},
+{id:'emma',name:'Emma Aalto',role:'Siivooja',initials:'EA',tone:'',postcode:'01200',homeArea:'Vantaa / Itä',knownHomes:['home-lehtonen']},
+{id:'noah',name:'Noah Virtanen',role:'Siivooja',initials:'NV',tone:'orange',postcode:'01510',homeArea:'Vantaa / Keskusta',knownHomes:[]},
+{id:'aino',name:'Aino Heikkinen',role:'Siivooja',initials:'AH',tone:'alt',postcode:'01200',homeArea:'Vantaa / Itä',knownHomes:[]},
+{id:'oliver',name:'Oliver Mäkelä',role:'Siivooja',initials:'OM',tone:'',postcode:'01350',homeArea:'Vantaa / Koillis',knownHomes:[]}
+];
+const initialShifts=[
+{id:1,start:'06:00',end:'09:00',site:'Virtasen koti',customer:'Virtanen',homeId:'home-virtanen',postcode:'01300',address:'Koivukuja 4, Vantaa · 105 m² · Ylläpitosiivous',employee:'mikko'},
+{id:2,start:'06:30',end:'09:30',site:'Lehtosen koti',customer:'Lehtonen',homeId:'home-lehtonen',postcode:'01200',address:'Asematie 12, Vantaa · 92 m² · Kotisiivous',employee:'anna'},
+{id:3,start:'07:00',end:'10:00',site:'Niemien koti',customer:'Niemi',homeId:'home-niemi',postcode:'01600',address:'Mäntypolku 8, Vantaa · 135 m² · Ylläpitosiivous',employee:'sara'},
+{id:4,start:'09:00',end:'12:00',site:'Koskisen koti',customer:'Koskinen',homeId:'home-koskinen',postcode:'01400',address:'Keskuskatu 5, Vantaa · 78 m² · Kotisiivous',employee:'leevi'},
+{id:5,start:'10:00',end:'13:00',site:'Aallon koti',customer:'Aalto',homeId:'home-aalto',postcode:'01510',address:'Satamatie 2, Vantaa · 110 m² · Perussiivous',employee:'emma'},
+{id:6,start:'13:00',end:'16:00',site:'Mäkelän koti',customer:'Mäkelä',homeId:'home-makela',postcode:'01350',address:'Torikuja 7, Vantaa · 88 m² · Kotisiivous',employee:'noah'}
+];
+let employees=structuredClone(initialEmployees),shifts=structuredClone(initialShifts),absent=new Set();let selected=null,activeShift=null,forceNoAvailable=false,absenceShiftId=null;
+const $=id=>document.getElementById(id);const emp=id=>employees.find(e=>e.id===id);const mins=t=>{let [h,m]=t.split(':').map(Number);return h*60+m};const overlaps=(a,b)=>mins(a.start)<mins(b.end)&&mins(b.start)<mins(a.end);
+function initials(id){return emp(id)?.initials||'?'}
+function render(){
+ $('shifts').innerHTML=shifts.map(s=>{let e=emp(s.employee),isAbsent=e&&absent.has(e.id),open=!s.employee;return `<article class="shift"><div class="time">${s.start}<small>${s.end}</small></div><div><div class="jobtitle">${s.site}</div><div class="jobmeta">${s.address} · Postinumero ${s.postcode}</div><div class="person">${open?'<span class="avatar grey">?</span>':`<span class="avatar ${e.tone}">${e.initials}</span>`}<span>${open?'Ei vielä työntekijää':e.name}</span>${isAbsent?'<span class="empty">· POISSA</span>':''}</div><div class="shiftactions">${open?`<button class="linkbtn" onclick="openAssign(${s.id})">Valitse työntekijä →</button>`:`<button class="linkbtn" onclick="openAssign(${s.id})">Vaihda työntekijä</button>`}</div></div><span class="status ${open?'open':isAbsent?'off':'ok'}">${open?'Avoin':isAbsent?'Poissaolo':'Vahvistettu'}</span></article>`}).join('');
+ const open=shifts.filter(s=>!s.employee).length,staffed=shifts.length-open;$('total').textContent=shifts.length;$('staffed').textContent=staffed;$('open').textContent=open;$('staffedsub').textContent=open?'Osa vuoroista odottaa tekijää':'Kaikilla vuoroilla tekijä';
+ const absentEmployees=employees.filter(e=>absent.has(e.id));$('incidentcount').textContent=absentEmployees.length?`${absentEmployees.length} ilmoitus`:'Ei ilmoituksia';
+ $('incident').innerHTML=absentEmployees.length?absentEmployees.map(e=>{let s=shifts.find(x=>x.id===absenceShiftId);return `<div class="incidentbox"><div class="incidenttop"><strong>⚠ ${e.name} · Poissaolo</strong><span class="status off">Tänään</span></div><p>${s?`Vuoro ${s.start}–${s.end} · ${s.site}`:'Ei aktiivista vuoroa'}. ${s&&!s.employee?'Vuorolle tarvitaan korvaava työntekijä.':s?'Korvaaja on jo osoitettu.':'Poikkeama.'}</p>${s&&!s.employee?`<button class="primary" onclick="openAssign(${s.id})">Etsi korvaaja</button>`:''}</div>`}).join(''):'<div class="incident"><div style="font-size:12px;font-weight:700;color:var(--teal)">✓ Ei avoimia poikkeamia</div><p class="smallmuted">Kaikki ilmoitetut poikkeamat on käsitelty.</p></div>';
+ $('people').innerHTML=employees.map(e=>{let busy=shifts.some(s=>s.employee===e.id&&!absent.has(e.id));let isoff=absent.has(e.id);return `<div class="personrow"><span class="avatar ${e.tone}">${e.initials}</span><div class="personinfo"><div class="personname">${e.name}</div><div class="personrole">${e.role} · ${e.postcode}</div></div><span class="availability ${isoff?'busy':busy?'busy':'available'}">${isoff?'Poissa':busy?'Vuorossa':'Vapaa'}</span></div>`}).join('');
+}
+// Postinumeroita ei käsitellä numeroina: käytössä on demoon määritelty
+// postinumeroalueiden läheisyysjärjestys. Oikeassa tuotteessa tämä tulisi
+// korvata esimerkiksi reitityspalvelun matka-aika-arviolla.
+const postcodeNeighbours={
+ '01200':['01200','01300','01510','01350','01400','01600'],
+ '01300':['01300','01350','01200','01510','01400','01600'],
+ '01400':['01400','01600','01300','01350','01200','01510'],
+ '01510':['01510','01200','01300','01350','01400','01600'],
+ '01600':['01600','01400','01510','01300','01350','01200'],
+ '01350':['01350','01300','01510','01200','01400','01600']
+};
+function hasConflict(e,s){return shifts.some(other=>other.id!==s.id&&other.employee===e.id&&overlaps(s,other));}
+function candidatesFor(s){
+ const available=employees.filter(e=>e.id!==s.employee&&!absent.has(e.id)&&!hasConflict(e,s));
+ return available.map(e=>({...e,familiar:e.knownHomes.includes(s.homeId)}))
+   .sort((a,b)=>Number(b.familiar)-Number(a.familiar));
+}
+function nearbyEmployees(s){
+ const order=postcodeNeighbours[s.postcode]||[s.postcode];
+ return employees.filter(e=>e.id!==s.employee&&!absent.has(e.id))
+   .map(e=>({...e,areaRank:order.indexOf(e.postcode)===-1?99:order.indexOf(e.postcode),busy:forceNoAvailable||hasConflict(e,s)}))
+   .sort((a,b)=>a.areaRank-b.areaRank)
+   .filter(e=>e.areaRank<99).slice(0,5);
+}
+function openAssign(id){
+ activeShift=shifts.find(s=>s.id===id);selected=null;forceNoAvailable=false;
+ renderCandidates();$('modalback').classList.add('show');
+}
+function renderCandidates(){
+ if(!activeShift)return;
+ $('modaldesc').textContent=`${activeShift.site} · ${activeShift.start}–${activeShift.end} · ${activeShift.postcode}.`;
+ const available=forceNoAvailable?[]:candidatesFor(activeShift);
+ const familiar=available.filter(e=>e.familiar),otherAvailable=available.filter(e=>!e.familiar);
+ const notice=$('candidateNotice');
+ if(available.length){
+   notice.textContent=familiar.length?`Löytyi ${available.length} vapaata työntekijää. Samassa kotitaloudessa aiemmin käyneet ehdotetaan ensin.`:`Löytyi ${available.length} vapaata työntekijää, mutta kenelläkään ei ole aiempaa käyntiä tässä kotitaloudessa.`;
+   $('candidates').innerHTML=[
+    ...(familiar.length?['<div class="eyebrow" style="margin:12px 2px 6px">Ensisijaiset · tuttu kohde</div>',...familiar.map(candidateCard)]:[]),
+    ...(otherAvailable.length?['<div class="eyebrow" style="margin:12px 2px 6px">Muut vapaat työntekijät</div>',...otherAvailable.map(candidateCard)]:[])
+   ].join('');
+   $('fallbackDemo').style.display='block';$('confirm').disabled=true;
+ }else{
+   const nearby=nearbyEmployees(activeShift);
+   notice.textContent='Vapaita työntekijöitä ei löytynyt. Alla lähimmät työntekijät postinumeroalueen perusteella. Heillä on päällekkäinen vuoro, joten järjestelmä ei osoita heitä automaattisesti.';
+   $('candidates').innerHTML=nearby.length?'<div class="eyebrow" style="margin:12px 2px 6px">Lähimmät työntekijät · manuaalinen selvitys</div>'+nearby.map(e=>`<div class="candidate disabled"><span class="avatar ${e.tone}">${e.initials}</span><div class="candidateinfo"><strong>${e.name}</strong><small>${e.postcode} · ${forceNoAvailable?'Demossa varatuksi merkitty – tarkista vuorot':`Päällekkäinen vuoro ${shifts.find(x=>x.employee===e.id&&overlaps(activeShift,x))?.start||''}–${shifts.find(x=>x.employee===e.id&&overlaps(activeShift,x))?.end||''} – selvitä uudelleenjärjestely`}</small></div><em style="color:var(--amber)">${e.areaRank===0?'Sama alue':'Lähialue'}</em></div>`).join(''):'<p class="smallmuted">Lähialueelta ei löytynyt työntekijöitä.</p>';
+   $('fallbackDemo').style.display='none';$('confirm').disabled=true;
+ }
+}
+function candidateCard(e){return `<div class="candidate" onclick="choose('${e.id}')" id="cand-${e.id}"><span class="avatar ${e.tone}">${e.initials}</span><div class="candidateinfo"><strong>${e.name}</strong><small>${e.postcode} · ${e.familiar?'Aiempi käynti tässä kotitaloudessa':'Ei aiempaa käyntiä tiedossa'}</small></div>${e.familiar?'<em>Ensisijainen</em>':'<em>Vapaa</em>'}</div>`}
+function choose(id){selected=id;document.querySelectorAll('.candidate').forEach(n=>n.classList.remove('selected'));$('cand-'+id).classList.add('selected');$('confirm').disabled=false}
+function closeModal(){$('modalback').classList.remove('show');activeShift=null;selected=null;forceNoAvailable=false}
+$('fallbackDemo').onclick=()=>{forceNoAvailable=true;selected=null;renderCandidates()};
+$('cancel').onclick=closeModal;$('confirm').onclick=()=>{if(!selected||!activeShift||forceNoAvailable)return;const e=emp(selected);if(!e||absent.has(e.id)||hasConflict(e,activeShift)){toast('Työntekijä ei ole enää käytettävissä. Päivitä ehdotukset.');renderCandidates();return;}activeShift.employee=selected;if(activeShift.id===absenceShiftId){absent.clear();absenceShiftId=null;}closeModal();render();toast(`Vuoro osoitettu: ${e.name}`)};
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2500)}
+$('reset').onclick=()=>{employees=structuredClone(initialEmployees);shifts=structuredClone(initialShifts);absent=new Set();absenceShiftId=null;forceNoAvailable=false;triggerAbsence();toast('Demo palautettu alkutilanteeseen')};
+// Demo incident: Anna reports sick. Her shift is unstaffed and the manager must reassign it.
+function triggerAbsence(){absent.add('anna');let s=shifts.find(s=>s.employee==='anna');if(s){absenceShiftId=s.id;s.employee=null;}render()}
+triggerAbsence();
+</script></body></html>
