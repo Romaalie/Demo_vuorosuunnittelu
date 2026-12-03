@@ -32,7 +32,7 @@ with sync_playwright() as p:
         expect('Lehtosen koti' in page.locator('#routeMap').inner_text(), 'Korvauskohteen nimi puuttuu'),
         expect(page.locator('#routeSummary .map-chip').count() == 4, 'Reitin yhteenvetotietoja pitäisi olla neljä')
     ))
-    check('Reitin dematka-ajat ja -etäisyydet näkyvät', lambda: (
+    check('Reitin kohdematka-ajat ja -etäisyydet näkyvät', lambda: (
         expect('18 min' in page.locator('#routeSummary').inner_text(), 'Ajoaika ei näy'),
         expect('7.2 km' in page.locator('#routeSummary').inner_text(), 'Etäisyys ei näy'),
         expect('kuvitteellinen' in page.locator('.map-disclaimer').inner_text(), 'Datan rajoitetta ei kerrota')

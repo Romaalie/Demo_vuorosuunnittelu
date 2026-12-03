@@ -86,7 +86,7 @@ python -m playwright install chromium
 python test_vuorovahti.py
 ```
 
-Testit on ajettu tässä toimitusversiossa Chromiumilla: **17/17 testiä läpäisi**. Testaus ei kuitenkaan vastaa kattavaa tuotantotason laadunvarmistusta. Se ei sisällä esimerkiksi tietoturva-, kuormitus-, saavutettavuus- tai eri selainten yhteensopivuustestausta.
+Testit on ajettu tässä versiossa Chromiumilla: **17/17 testiä läpäisi**. Testaus ei kuitenkaan vastaa kattavaa tuotantotason laadunvarmistusta. Se ei sisällä esimerkiksi tietoturva-, kuormitus-, saavutettavuus- tai eri selainten yhteensopivuustestausta. Osa testeistä pohjautuu kovakoodattuihin demoarvoihin.
 
 ## Mahdollisia jatkokehitysideoita
 
