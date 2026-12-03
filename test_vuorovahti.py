@@ -17,7 +17,7 @@ def expect(condition, message):
         raise AssertionError(message)
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(headless=True, executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+    browser = p.chromium.launch(headless=True)
     page = browser.new_page(viewport={"width": 1440, "height": 1100}); page.set_default_timeout(3000)
     page.on('console', lambda msg: console_errors.append(msg.text) if msg.type == 'error' else None)
     page.on('pageerror', lambda exc: page_errors.append(str(exc)))
