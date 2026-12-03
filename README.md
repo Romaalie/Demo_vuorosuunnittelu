@@ -90,14 +90,13 @@ Testit on ajettu tässä toimitusversiossa Chromiumilla: **17/17 testiä läpäi
 
 ## Mahdollisia jatkokehitysideoita
 
-1. **Oikea reitityspalvelu:** liitetään backendin kautta Google Routes API, HERE tai Mapbox. Palvelulla voidaan laskea ajoajat ja etäisyydet useille ehdokkaille yhdellä matriisikyselyllä.
-2. **Aikataulun toteutettavuuden tarkistus:** huomioidaan työvuorojen lisäksi siirtymät, tauot, työaikarajat, kohteen arvioitu kesto ja seuraavan asiakaskäynnin alkamisaika.
+1. **Oikea reitityspalvelu:** liitetään backendin kautta Google Routes API, HERE tai Mapbox.
+2. **Aikataulun toteutettavuuden tarkistus:** huomioidaan työvuorojen lisäksi siirtymät, tauot, työaikarajat, avainten hallinta, tarvittavat työvälineet, kohteen arvioitu kesto ja seuraavan asiakaskäynnin alkamisaika.
 3. **Parempi ehdokkaiden pisteytys:** yhdistetään kohdetuntemus, todellinen ajoaika, asiakkaan toiveet, työntekijän osaaminen ja työkuorman tasaisuus. Pakolliset aikataulu- ja kelpoisuusehdot tarkistetaan ennen pisteytystä.
-4. **Vuorojen uudelleenjärjestelyn ehdotukset:** etsitään turvallisia vaihtoehtoja, kuten käyntien järjestyksen vaihtaminen tai asiakkaan kanssa sovittava ajanmuutos. Muutokset vaativat työnjohdon hyväksynnän.
-5. **Backend ja tietokanta:** tallennetaan asiakkaat, kohteet, työntekijät, vuorot ja muutosten historia palvelinpuolelle.
-6. **Ilmoitukset ja kuittaukset:** lisätään työntekijän korvaajapyynnön hyväksyntä sekä asiakkaan informointi sovituilla kanavilla.
-7. **Käyttöoikeudet ja tietosuoja:** toteutetaan kirjautuminen, roolit, auditointiloki, tietojen minimointi ja määritellyt säilytysajat.
-8. **Laajempi laadunvarmistus:** lisätään yksikkö- ja integraatiotestit, saavutettavuustestaus sekä testit eri selaimille ja näytöille.
+4. **Vuorojen uudelleenjärjestelyn ehdotukset:** monipuolisempi järjestelmä tukemaan työnjohdon päätöksentekoa, kun vuoroja täytyy järjestellä uudelleen.
+5. **Ilmoitukset ja kuittaukset:** lisätään työntekijän korvaajapyynnön hyväksyntä sekä asiakkaan informointi sovituilla kanavilla.
+6. **Käyttöoikeudet ja tietosuoja:** toteutetaan kirjautuminen, roolit, auditointiloki, tietojen minimointi ja määritellyt säilytysajat.
+7. **Laajempi laadunvarmistus:** lisätään yksikkö- ja integraatiotestit, saavutettavuustestaus sekä testit eri selaimille ja näytöille.
 
 ## Tiedostot
 
