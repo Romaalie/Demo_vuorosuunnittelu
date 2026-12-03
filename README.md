@@ -2,11 +2,11 @@
 
 Vuorovahti on selaimessa toimiva minidemo kotitalouksille siivouspalveluita tarjoavan yrityksen työnjohdon tueksi. Demo havainnollistaa, miten työnjohto voi reagoida äkilliseen poissaoloon ja löytää avoimeen asiakaskäyntiin sopivan korvaajan.
 
-Kaikki nimet, asiakkaat, osoitteet, postinumerot, työvuorot, sijainnit ja reititystiedot ovat kuvitteellisia. Demossa ei ole yhteyksiä oikeisiin yrityksiin, asiakkaisiin tai työntekijöihin.
+Kaikki nimet, asiakkaat, osoitteet, postinumerot, työvuorot, sijainnit ja reititystiedot ovat kuvitteellisia. Demossa ei ole yhteyksiä oikeisiin yrityksiin, asiakkaisiin tai työntekijöihin. Osa tai kaikki tiedoista on kovakoodattu demoa varten ja niiden käytännön toiminnallisuus on rajallinen.
 
 ## Ratkaistava ongelma
 
-Pääongelma on **äkillisen työntekijän poissaolon aiheuttaman kotisiivousvuoron uudelleenjärjestely**. Työnjohtajan pitää löytää korvaaja niin, että asiakaskäynti ei jää hoitamatta eikä työntekijälle synny päällekkäisiä työvuoroja.
+Pääongelma on **äkillisen työntekijän poissaolon aiheuttaman kotisiivousvuoron uudelleenjärjestely**. Työnjohtajan pitää löytää korvaaja niin, että asiakaskäynti ei jää hoitamatta eikä työntekijälle synny päällekkäisiä työvuoroja. Järjestelmä näyttää avoimet vuorot ja poikkeamat, jotka vaativat työnjohdon huomiota.
 
 Korvaajan etsiminen etenee kahdessa vaiheessa:
 
@@ -21,7 +21,7 @@ Korvaajan etsiminen etenee kahdessa vaiheessa:
 - Korvaajaehdotukset, joissa aiempi kohdetuntemus priorisoidaan vapaiden työntekijöiden joukossa.
 - Työvuorojen päällekkäisyyden tarkistus sekä ehdokasta valittaessa että osoitusta vahvistettaessa.
 - Erillinen testitila, jossa vapaita työntekijöitä ei ole. Se näyttää lähialueen työntekijöitä manuaalista jatkoselvitystä varten.
-- Reitin havainnollistus: työnjohtaja voi valita reittinäkymään työntekijän ja tarkastella kuvitteellista lähtöaluetta, korvauskohdetta, seuraavaa asiakaskohdetta, arvioituja ajoaikoja, etäisyyksiä ja aikataulumarginaalia.
+- Reitin havainnollistus: työnjohtaja voi valita reittinäkymään työntekijän ja tarkastella kuvitteellista lähtöaluetta, korvauskohdetta, seuraavaa asiakaskohdetta, arvioituja ajoaikoja, etäisyyksiä ja aikataulumarginaalia.  
 - Demon palautus alkutilanteeseen.
 - Responsiivinen käyttöliittymä, jota voi kokeilla myös kapealla näytöllä.
 
@@ -31,7 +31,7 @@ Karttanäkymä on **kaaviomainen ja kuvitteellinen visualisointi**, ei oikea kar
 
 Reittien koordinaatit, viivat, etäisyydet ja ajoajat ovat staattista demodataa. Ne eivät perustu todelliseen maantieteeseen, osoitteiden geokoodaukseen, liikennetilanteeseen tai reititysmoottorin laskentaan. Kartta ei ole mittakaavassa.
 
-## Käytettävissä olevat teknologiat
+## Käytetyt teknologiat
 
 - HTML käyttöliittymän rakenteeseen
 - CSS ulkoasuun ja responsiivisuuteen
@@ -58,11 +58,9 @@ Seuraavat toiminnot eivät ole käytettävissä tässä minidemossa. Ne on rajat
 
 - **Oikea kartta, geokoodaus ja reittilaskenta:** demo ei kutsu Google Maps-, HERE-, Mapbox- tai muuta reititys-API:a. Tämän vuoksi sijainnit ja matka-ajat ovat vain havainnollistavia.
 - **Todellinen etäisyyteen perustuva lähimmän työntekijän haku:** lähialueen järjestys perustuu käsin määriteltyyn postinumerotaulukkoon, ei koordinaatteihin tai ajoaikoihin.
-- **Työntekijöiden reaaliaikainen sijainti:** järjestelmä ei seuraa työntekijöitä eikä käytä GPS-tietoja.
-- **Asiakas- tai työntekijärekisteri:** tiedot ovat kovakoodattua demodataa, eikä sovelluksessa voi lisätä tai muokata oikeita asiakas- tai työntekijätietoja.
-- **Tietojen pysyvä tallennus ja käyttäjätunnukset:** muutokset säilyvät vain avoinna olevan sivun muistissa. Sivun uudelleenlataus palauttaa demodatan.
-- **Ilmoitusten lähetys:** työntekijöille tai asiakkaille ei lähetetä tekstiviestejä, sähköposteja tai push-ilmoituksia.
-- **Työvuorojen automaattinen uudelleenjärjestely:** järjestelmä ei siirrä muiden työntekijöiden vuoroja eikä muuta asiakkaiden sovittuja aikoja. Mahdollinen uudelleenjärjestely jää työnjohdon arvioitavaksi.
+- **Asiakas- tai työntekijärekisteri:** tiedot ovat kovakoodattua demodataa, eikä sovelluksessa voi lisätä tai muokata asiakas- tai työntekijätietoja.
+- **Tietojen pysyvä tallennus** muutokset säilyvät vain avoinna olevan sivun muistissa. Sivun uudelleenlataus palauttaa demodatan.
+- **Työvuorojen automaattinen uudelleenjärjestely:** järjestelmä ei siirrä muiden työntekijöiden vuoroja eikä muuta asiakkaiden sovittuja aikoja.
 - **Työehtojen ja osaamisen tarkistus:** demo ei tarkista työaikalainsäädäntöä, lepoaikoja, taukoja, työehtosopimuksia, työntekijän osaamista, avainten hallintaa tai asiakkaan erityistoiveita.
 - **Tuotantokäytön tietoturva ja käyttöoikeudet:** sovelluksessa ei ole kirjautumista, roolipohjaisia oikeuksia, auditointilokia eikä henkilötietojen hallintaa.
 
